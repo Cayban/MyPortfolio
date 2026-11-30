@@ -24,6 +24,7 @@ export default function ProjectDetail({ theme }) {
   return (
     <Page theme={theme}>
       <article className="max-w-4xl mx-auto px-6 pt-10 pb-24">
+        {p.status && <p className="mono text-xs uppercase tracking-widest mb-3" style={{ color: "#D71921" }}>{p.status}</p>}
         <h1 className="text-5xl md:text-6xl mb-5" style={{ color: "var(--text)" }}>{p.title}</h1>
         <p className="text-base leading-relaxed max-w-2xl mb-8" style={{ color: "var(--text-secondary)" }}>{p.desc}</p>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4 py-5 mb-10" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
@@ -34,12 +35,24 @@ export default function ProjectDetail({ theme }) {
         {p.images?.length > 0 && (
           <div className="mb-14">
             <div style={{ border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", background: "var(--surface-solid)" }}>
-              <img src={p.images[shot]} alt={`${p.title} screenshot ${shot + 1}`} className="w-full" style={{ display: "block", maxHeight: 520, objectFit: "cover", objectPosition: "top" }} />
+              <img src={p.images[shot]} alt={p.imageCaptions?.[shot] || `${p.title} screenshot ${shot + 1}`} className="w-full" style={{ display: "block", maxHeight: 520, objectFit: "cover", objectPosition: "top" }} />
             </div>
+            {p.imageCaptions?.[shot] && <p className="text-xs leading-relaxed mt-3" style={{ color: "var(--text-secondary)" }}>{p.imageCaptions[shot]}</p>}
             {p.images.length > 1 && <div className="flex gap-3 mt-3">{p.images.map((src, i) => (
               <button key={src} onClick={() => setShot(i)} aria-label={`Screenshot ${i + 1}`} style={{ width: 96, height: 60, borderRadius: 8, overflow: "hidden", border: `1px solid ${i === shot ? "#D71921" : "var(--border)"}`, opacity: i === shot ? 1 : 0.6 }}>
                 <img src={src} alt="" className="w-full h-full object-cover object-top" /></button>))}</div>}
           </div>
+        )}
+        {p.features?.length > 0 && (
+          <section className="mb-14">
+            <h2 className="text-3xl mb-6">System features</h2>
+            <div className="grid sm:grid-cols-2 gap-4">{p.features.map((feature) => (
+              <div key={feature.title} className="p-5" style={{ border: "1px solid var(--border)", borderRadius: 10, background: "var(--bg-elevated)" }}>
+                <h3 className="text-base font-semibold mb-2" style={{ color: "var(--text)" }}>{feature.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{feature.desc}</p>
+              </div>
+            ))}</div>
+          </section>
         )}
         {p.did?.length > 0 && (
           <section>
@@ -49,6 +62,7 @@ export default function ProjectDetail({ theme }) {
                 <span className="mono text-xs pt-0.5" style={{ color: "#D71921" }}>{String(i + 1).padStart(2, "0")}</span><span>{d}</span></li>))}</ul>
           </section>
         )}
+        {p.accessNote && <p className="mt-10 px-5 py-4 text-sm leading-relaxed" style={{ border: "1px solid var(--border)", borderRadius: 10, background: "var(--bg-elevated)", color: "var(--text-secondary)" }}><strong style={{ color: "var(--text)" }}>Project access: </strong>{p.accessNote}</p>}
       </article>
     </Page>
   );
