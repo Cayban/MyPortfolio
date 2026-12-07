@@ -1,7 +1,7 @@
 // Portfolio content is maintained in this file; there is no content editor.
 export const SEED_PROJECTS = [
   { id: "realm-keeper", slug: "realm-keeper", order: 0, title: "Realm Keeper",
-    desc: "A free, unofficial Crystal Realms companion by KLEI Labs. Plan farming projects, compare returns, and keep timers, market prices, and realms in one place.",
+    desc: "A free, unofficial Crystal Realms companion by KLEI Labs. Plan farming profits with a learning harvest engine, estimate Seed Maker returns, and manage timers and market prices on Android or in the browser.",
     role: "Personal project · KLEI Labs", stack: ["React", "Vite", "Android"],
     live: "https://titoayban.itch.io/realm-keeper", liveLabel: "Open Realm Keeper",
     images: ["/projects/realm-1.png"] },
@@ -48,6 +48,60 @@ export const SEED_PROJECTS = [
     stack: ["React.js", "Tailwind CSS", "Node.js"], live: "", liveLabel: "",
     images: ["/projects/castillo-1.png", "/projects/castillo-2.png", "/projects/castillo-3.png"] },
 ];
+// Latest Realm Keeper development update (owner-supplied release notes).
+export const REALM_KEEPER_DEVLOG = [
+  {
+    "title": "Harvest memory",
+    "before": "Learning data was tied to individual Profit Projects and lost when a project was deleted.",
+    "after": "Harvest evidence now lives in a separate on-device store. Deleting a project preserves evidence unless explicitly selected; saves are atomic, and older data is imported automatically on first launch."
+  },
+  {
+    "title": "Engine Knowledge",
+    "before": "There was no way to inspect or correct learned harvest data.",
+    "after": "Settings → Engine Knowledge compares observed and configured rates, supports correcting or removing harvests, resetting knowledge, and tuning estimates. Backups include knowledge and restores merge it without duplicates."
+  },
+  {
+    "title": "Reference-only estimates",
+    "before": "Settings chances were treated as measured facts even without logs.",
+    "after": "Without logs, estimates are labeled Reference only. Plans are stress-tested at 0×, 0.25×, 0.5×, 1× and 1.5× the configured chance, with verdicts labeled Profitable/Loss within tested assumptions and a break-even chance when calculable (otherwise unavailable)."
+  },
+  {
+    "title": "Learning over time",
+    "before": "Learning depended on existing projects and did not account for game changes.",
+    "after": "The engine blends logs with configured chances and shows a plausible range. Game-update periods keep older evidence separate, and a hint flags three recent harvests that all differ from earlier ones."
+  },
+  {
+    "title": "Planting and mutations",
+    "before": "Planting was a dropdown selection.",
+    "after": "Planting cards compare planting alone or paired, show mutation results and chances, and explain how mutation-result crops are produced."
+  },
+  {
+    "title": "Token price accuracy",
+    "before": "Decimal prices could be misread, clearing one field erased the other, and Token-only crops could be treated as free.",
+    "after": "Decimal prices work correctly; Shard and Token fields remain independent. Token-only crops use Tokens, and mixed-currency plans report each amount separately."
+  },
+  {
+    "title": "Profit results",
+    "before": "Dense tables made the source of uncertainty hard to find.",
+    "after": "A plain-language summary puts Needs attention first, with scenario cards on phones and a two-column layout on tablets."
+  },
+  {
+    "title": "Seed Maker",
+    "before": "Not available.",
+    "after": "Log Seed Maker outcomes to learn seed chance and Shards per crop with a plausible range, or enter known values to estimate any quantity."
+  },
+  {
+    "title": "Daz-l assistant",
+    "before": "17 help topics.",
+    "after": "28 help topics in English, Filipino and Spanish, with improved ordinary-question matching and answers based on the active project's numbers."
+  },
+  {
+    "title": "Browser distribution",
+    "before": "Android only.",
+    "after": "A browser build for itch.io complements Android, with a one-command rebuild workflow."
+  }
+];
+
 export const SEED_EXPERIENCE = [{
   id: "ojt", order: 1, role: "OJT Intern", org: "KTTM Office — Batangas State University",
   duration: "500 Hours · On-the-Job Training", period: "Feb 2026 – May 2026",
