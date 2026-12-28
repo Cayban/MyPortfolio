@@ -69,11 +69,36 @@ const SKILLS_CAN_DO = [
   },
 ];
 
-const TECH_TAGS = [
-  "HTML", "CSS", "JavaScript", "Tailwind CSS",
-  "Node.js", "Laravel", "PHP Blade",
-  "React.js", "PostgreSQL", "Firebase",
-  "MS Word", "Canva", "Technical Documentation",
+const QA_SKILLS = [
+  {
+    name: "Manual & Functional Testing",
+    label: "Comfortable",
+    desc: "During my KTTM internship, I tested how staff create, view, edit, and delete records. I investigated bugs and verified fixes in the Laravel application.",
+  },
+  {
+    name: "Test Case Design",
+    label: "Comfortable",
+    desc: "I documented 49 test cases for Realm Keeper on web and Android, including blank item names, zero production, and sales above and below cost.",
+  },
+  {
+    name: "Bug Reporting & Retesting",
+    label: "Comfortable",
+    desc: "I document steps to reproduce a bug and compare expected and actual results. In Realm Keeper, I spotted that the About screen showed 1.0.0 on version 1.0.3. I retest fixes and check related features for regressions.",
+  },
+  {
+    name: "API & Database Validation",
+    label: "Familiar",
+    desc: "I used Postman to check communication between the Smart Wellness Kiosk and the clinic web app. At KTTM, I checked nearly 3,000 records for accuracy and consistency.",
+  },
+];
+
+const CORE_SKILL_COUNT = QA_SKILLS.length + SKILLS_CAN_DO.length;
+
+const TECH_GROUPS = [
+  { name: "Testing & Issue Tracking", tools: ["Postman", "Chrome DevTools", "Jira (coursework)", "Microsoft Excel"] },
+  { name: "Databases & Services", tools: ["SQL", "PostgreSQL", "MySQL", "SQLite", "Firebase"] },
+  { name: "Web Development", tools: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS", "Node.js", "PHP", "Laravel", "Blade"] },
+  { name: "Development & Documentation", tools: ["Python", "Tkinter", "GitHub", "VS Code", "Microsoft Word", "Canva", "Technical Documentation"] },
 ];
 
 const SOFT_SKILLS = [
@@ -2559,7 +2584,7 @@ function Lockscreen({ active, onFinish }) {
   });
   const bootLines = [
     "> loading portfolio_",
-    "> skills: react, laravel, ui/ux",
+    "> skills: manual QA, react, laravel",
     "> status: open_to_work",
   ];
 
@@ -2685,7 +2710,7 @@ function Lockscreen({ active, onFinish }) {
         <div style={{ display: "flex", gap: "8px", marginTop: "clamp(12px, 2.5vh, 18px)", width: "min(260px, 70vw)" }}>
           {[
             { val: "3", label: "Projects" },
-            { val: "8", label: "Skills" },
+            { val: String(CORE_SKILL_COUNT), label: "Skills" },
             { val: "Open", label: "To Work", accent: true },
           ].map((s) => (
             <div
@@ -3387,7 +3412,7 @@ function HomePage({ theme, resolvedTheme, onToggleTheme }) {
           {/* STATS ROW */}
           <div className="mt-14 pt-2">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-6" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", padding: "1.75rem 0" }}>
-              {[["3", "Projects Completed"], ["8", "Core Skills"], ["2+", "Years Coding"], ["100%", "Client Satisfaction"]].map(([val, label]) => (
+              {[["3", "Projects Completed"], [String(CORE_SKILL_COUNT), "Core Skills"], ["2+", "Years Coding"], ["100%", "Client Satisfaction"]].map(([val, label]) => (
                 <div key={label}>
                   <div className="mono text-2xl font-bold">{val}</div>
                   <div className="mono text-xs uppercase tracking-widest mt-1" style={{ color: "var(--text-muted)" }}>{label}</div>
@@ -3419,7 +3444,36 @@ function HomePage({ theme, resolvedTheme, onToggleTheme }) {
           </div>
 
           <div className="grid md:grid-cols-2 gap-14">
-            {/* Proficiency bars */}
+            <div>
+              <h3 className="mono text-xs uppercase tracking-widest mb-4 flex items-center gap-3" style={{ color: "var(--text-secondary)" }}>
+                <span className="w-6 h-px bg-[#D71921]" /> Quality Assurance (QA)
+              </h3>
+              <div className="space-y-3">
+                {QA_SKILLS.map((skill) => <SkillBar key={skill.name} {...skill} />)}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="mono text-xs uppercase tracking-widest mb-4 flex items-center gap-3" style={{ color: "var(--text-secondary)" }}>
+                <span className="w-6 h-px bg-[#D71921]" /> Technologies &amp; Tools
+              </h3>
+              <div className="space-y-7 pt-4">
+                {TECH_GROUPS.map(({ name, tools }) => (
+                  <div key={name}>
+                    <h4 className="text-sm font-medium mb-3">{name}</h4>
+                    <ul className="flex flex-wrap gap-2">
+                      {tools.map((tool) => (
+                        <li key={tool} className="mono text-xs px-3 py-1.5 rounded-lg" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", color: "var(--text-secondary)" }}>
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Technical skills */}
             <div>
               <h3 className="mono text-xs text-white/50 uppercase tracking-widest mb-8 flex items-center gap-3">
                 <span className="w-6 h-px bg-[#D71921]/50" /> Technical Skills
@@ -3428,18 +3482,6 @@ function HomePage({ theme, resolvedTheme, onToggleTheme }) {
                 {SKILLS_CAN_DO.map((s, i) => (
                   <SkillBar key={s.name} {...s} delay={i * 80} />
                 ))}
-              </div>
-
-              {/* Tech tags */}
-              <div className="mt-8 pt-6 border-t border-white/5">
-                <p className="mono text-xs text-white/45 uppercase tracking-widest mb-4">Technologies &amp; Tools</p>
-                <div className="flex flex-wrap gap-2">
-                  {TECH_TAGS.map((t) => (
-                    <span key={t} className="mono text-xs px-3 py-1.5 rounded-lg text-white/60 hover:text-white transition-colors" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                      {t}
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
 
@@ -3454,7 +3496,7 @@ function HomePage({ theme, resolvedTheme, onToggleTheme }) {
                 ))}
               </div>
 
-              {/* Quote — aligned with Technologies on the other column */}
+              {/* Quote */}
               <div className="mt-8 pt-6 border-t border-white/5">
                 <div className="glass rounded-xl p-6" style={{ border: "1px solid rgba(215,25,33,0.1)" }}>
                   <p className="text-sm text-white/45 leading-relaxed italic">
