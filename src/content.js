@@ -113,11 +113,11 @@ export const SEED_EXPERIENCE = [{
   ],
 }];
 export const SEED_CERTS = [
+  { id: "nc2", order: 1, title: "NC II – Computer Systems Servicing", issuer: "TESDA National Certificate II · Computer Servicing", status: "Passed", date: "September 2026", url: "" },
   {
-    id: "software-testing-fundamentals", order: 1,
+    id: "software-testing-fundamentals", order: 2,
     title: "Software Testing Fundamentals and Methodologies",
     issuer: "Microsoft via Coursera", status: "Completed", date: "December 23, 2026",
     url: "https://coursera.org/verify/SPMK9DX6W5PT",
   },
-  { id: "nc2", order: 2, title: "NC II – Computer Systems Servicing", issuer: "TESDA National Certificate II · Computer Servicing", status: "Passed", date: "September 2026", url: "" },
 ];
