@@ -112,4 +112,12 @@ export const SEED_EXPERIENCE = [{
     { title: "First Freelance Client", desc: "Gained my first client during the internship — my supervisor's own business. I rebuilt his existing website using the same tech stack from the KTTM system, improved on the original design, and hosted it live as LAD Enterprises." },
   ],
 }];
-export const SEED_CERTS = [{ id: "nc2", order: 1, title: "NC II – Computer Systems Servicing", issuer: "TESDA National Certificate II · Computer Servicing", status: "Passed", date: "September 2026", url: "" }];
+export const SEED_CERTS = [
+  {
+    id: "software-testing-fundamentals", order: 1,
+    title: "Software Testing Fundamentals and Methodologies",
+    issuer: "Microsoft via Coursera", status: "Completed", date: "December 23, 2026",
+    url: "https://coursera.org/verify/SPMK9DX6W5PT",
+  },
+  { id: "nc2", order: 2, title: "NC II – Computer Systems Servicing", issuer: "TESDA National Certificate II · Computer Servicing", status: "Passed", date: "September 2026", url: "" },
+];
